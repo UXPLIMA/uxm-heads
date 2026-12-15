@@ -1,0 +1,64 @@
+name: uxmHeads
+version: '${version}'
+main: com.uxplima.heads.bootstrap.HeadsPlugin
+api-version: '26.2'
+authors: ['UXPLIMA']
+description: 'Draws a player''s skin face in chat: a welcome, and placeholders for every other plugin.'
+website: 'https://www.uxplima.com'
+folia-supported: true
+
+dependencies:
+  server:
+    PlaceholderAPI:
+      load: BEFORE
+      required: false
+    Vault:
+      load: BEFORE
+      required: false
+    mcMMO:
+      load: BEFORE
+      required: false
+    floodgate:
+      load: BEFORE
+      required: false
+    Geyser-Spigot:
+      load: BEFORE
+      required: false
+
+permissions:
+  uxmheads.language:
+    description: Choose the language you read this plugin in
+    default: true
+
+  uxmheads.admin.*:
+    description: Everything an operator does with this plugin
+    default: op
+    children:
+      uxmheads.admin.preview: true
+      uxmheads.admin.refresh: true
+      uxmheads.admin.welcome: true
+      uxmheads.admin.doctor: true
+      uxmheads.admin.version: true
+      uxmheads.admin.reload: true
+      uxmheads.admin.language: true
+  uxmheads.admin.preview:
+    description: See any player's face as it is drawn in chat
+    default: op
+  uxmheads.admin.refresh:
+    description: Read a player's skin again
+    default: op
+  uxmheads.admin.welcome:
+    description: Send a player the welcome again
+    default: op
+  uxmheads.admin.doctor:
+    description: Ask how this plugin is
+    default: op
+  uxmheads.admin.version:
+    description: Read the version this server runs
+    default: op
+  uxmheads.admin.reload:
+    description: Read the configuration again
+    default: op
+  uxmheads.admin.language:
+    description: Set or clear the language another player reads
+    default: op
