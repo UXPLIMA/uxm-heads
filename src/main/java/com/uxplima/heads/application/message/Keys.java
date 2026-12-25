@@ -104,9 +104,11 @@ public enum Keys implements MessageKey {
     DOCTOR_FETCHES_FAILED("admin.doctor.fetches.failed", "the last skin that could not be read: <said>"),
     DOCTOR_FETCHES_FINE("admin.doctor.fetches.fine", "every skin was read"),
     DOCTOR_FALLBACK_NONE("admin.doctor.fallback.none", "none set, so a player without a skin has no face"),
-    DOCTOR_FALLBACK_REFUSED("admin.doctor.fallback.refused", "<url> is not on a host listed under skins.hosts"),
+    DOCTOR_FALLBACK_REFUSED(
+            "admin.doctor.fallback.refused", "<url> is not on a host listed under <plain>skins.hosts</plain>"),
     DOCTOR_PLACEHOLDERS_PUBLISHED(
-            "admin.doctor.placeholders.published", "%uxmheads_...% works in every plugin that reads PlaceholderAPI"),
+            "admin.doctor.placeholders.published",
+            "<plain>%uxmheads_...%</plain> works in every plugin that reads PlaceholderAPI"),
     DOCTOR_PLACEHOLDERS_ABSENT(
             "admin.doctor.placeholders.absent",
             "PlaceholderAPI is not on this server, so only this plugin's own lines draw faces");
