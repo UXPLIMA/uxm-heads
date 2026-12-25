@@ -7,7 +7,7 @@ import org.jspecify.annotations.Nullable;
 
 public class HeadsPlugin extends JavaPlugin {
 
-    private static final int METRICS_ID = 0;
+    private static final int METRICS_ID = 36273;
 
     private @Nullable PluginModule module;
 
