@@ -6,6 +6,7 @@ import java.util.function.BooleanSupplier;
 import java.util.function.IntSupplier;
 import java.util.function.Supplier;
 
+import com.uxplima.heads.application.message.Keys;
 import com.uxplima.heads.domain.SkinAddress;
 import com.uxplima.uxmlib.health.HealthCheck;
 import com.uxplima.uxmlib.health.HealthResult;
@@ -18,7 +19,7 @@ public final class PluginHealth {
         return check(
                 "faces",
                 () -> HealthResult.ok(
-                        inMemory.getAsInt() + " in memory, " + onDisk.getAsInt() + " skins kept on disk"));
+                        Keys.DOCTOR_FACES_LOADED, "in-memory", inMemory.getAsInt(), "on-disk", onDisk.getAsInt()));
     }
 
     public static HealthCheck fetches(Supplier<Optional<String>> lastFailure) {
@@ -26,19 +27,19 @@ public final class PluginHealth {
                 "fetches",
                 () -> lastFailure
                         .get()
-                        .map(said -> HealthResult.warn("the last skin that could not be read: " + said))
-                        .orElseGet(() -> HealthResult.ok("every skin asked for was read")));
+                        .map(said -> HealthResult.warn(Keys.DOCTOR_FETCHES_FAILED, "said", said))
+                        .orElseGet(() -> HealthResult.ok(Keys.DOCTOR_FETCHES_FINE)));
     }
 
     public static HealthCheck fallback(Supplier<Optional<String>> fallback, Supplier<List<String>> hosts) {
         return check("fallback", () -> {
             Optional<String> url = fallback.get();
             if (url.isEmpty()) {
-                return HealthResult.ok("none: a player without a skin has no face");
+                return HealthResult.ok(Keys.DOCTOR_FALLBACK_NONE);
             }
             return SkinAddress.parse(url.get(), hosts.get()).isPresent()
                     ? HealthResult.ok(url.get())
-                    : HealthResult.fail(url.get() + " is not an address on a host under skins.hosts");
+                    : HealthResult.fail(Keys.DOCTOR_FALLBACK_REFUSED, "url", url.get());
         });
     }
 
@@ -46,9 +47,8 @@ public final class PluginHealth {
         return check(
                 "placeholders",
                 () -> published.getAsBoolean()
-                        ? HealthResult.ok("%uxmheads_...% answers in every plugin that reads PlaceholderAPI")
-                        : HealthResult.warn(
-                                "PlaceholderAPI is not on the server, so only this plugin's own lines draw faces"));
+                        ? HealthResult.ok(Keys.DOCTOR_PLACEHOLDERS_PUBLISHED)
+                        : HealthResult.warn(Keys.DOCTOR_PLACEHOLDERS_ABSENT));
     }
 
     private static HealthCheck check(String name, Supplier<HealthResult> answer) {

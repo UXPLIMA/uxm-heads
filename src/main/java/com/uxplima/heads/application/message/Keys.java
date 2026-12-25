@@ -78,11 +78,11 @@ public enum Keys implements MessageKey {
             "<etag:'ERROR'> <body>Something went wrong while running this command. The console holds the reason."),
     COMMAND_ON_COOLDOWN(
             "command.on-cooldown", "<etag:'ERROR'> <body>Wait <value><time><body> before you use this again."),
+    COMMAND_USAGE_HEADER("command.usage-header", "<h:'Usage'>"),
     COMMAND_HELP_HEADER(
             "command.help-header", "<h:'Help'> <dim>/<value><command> <dim>(<value><page><dim>/<value><pages><dim>)"),
-    COMMAND_HELP_COMMAND("command.help-command", "<value><command>"),
-    COMMAND_HELP_SEPARATOR("command.help-separator", "<dim> : "),
-    COMMAND_HELP_DESCRIPTION("command.help-description", "<subtext><description>"),
+    COMMAND_HELP_ENTRY("command.help-entry", "<value>/<command><dim><arguments> • <subtext><description>"),
+    COMMAND_HELP_ENTRY_BARE("command.help-entry-bare", "<value>/<command><dim><arguments>"),
     COMMAND_HELP_FILL_HINT("command.help-fill-hint", "<subtext>Click to write this command."),
     COMMAND_HELP_PAGE_HINT("command.help-page-hint", "<subtext>Page <value><page>"),
     COMMAND_HELP_PREVIOUS("command.help-previous", "<value>« previous"),
@@ -95,7 +95,23 @@ public enum Keys implements MessageKey {
     DOCTOR_WELL("admin.doctor.well", "<tag:'HEADS'> <body>Everything answered."),
     DOCTOR_UNWELL(
             "admin.doctor.unwell",
-            "<etag:'ERROR'> <body>Something is wrong above. The console carries the whole of it.");
+            "<etag:'ERROR'> <body>Something is wrong above. The console carries the whole of it."),
+    DOCTOR_CHECK_FACES("admin.doctor.check.faces", "faces"),
+    DOCTOR_CHECK_FETCHES("admin.doctor.check.fetches", "skin downloads"),
+    DOCTOR_CHECK_FALLBACK("admin.doctor.check.fallback", "fallback skin"),
+    DOCTOR_CHECK_PLACEHOLDERS("admin.doctor.check.placeholders", "placeholders"),
+    DOCTOR_FACES_LOADED("admin.doctor.faces.loaded", "<in-memory> in memory, <on-disk> skins on disk"),
+    DOCTOR_FETCHES_FAILED("admin.doctor.fetches.failed", "the last skin that could not be read: <said>"),
+    DOCTOR_FETCHES_FINE("admin.doctor.fetches.fine", "every skin was read"),
+    DOCTOR_FALLBACK_NONE("admin.doctor.fallback.none", "none set, so a player without a skin has no face"),
+    DOCTOR_FALLBACK_REFUSED("admin.doctor.fallback.refused", "<url> is not on a host listed under skins.hosts"),
+    DOCTOR_PLACEHOLDERS_PUBLISHED(
+            "admin.doctor.placeholders.published", "%uxmheads_...% works in every plugin that reads PlaceholderAPI"),
+    DOCTOR_PLACEHOLDERS_ABSENT(
+            "admin.doctor.placeholders.absent",
+            "PlaceholderAPI is not on this server, so only this plugin's own lines draw faces");
+    public static final String DOCTOR_CHECKS = "admin.doctor.check";
+
     private final String path;
     private final String defaultTemplate;
 
